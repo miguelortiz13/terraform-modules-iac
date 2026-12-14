@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/miguelortiz13/terraform-modules-iac/compare/v0.6.0...v0.6.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **azure:** workload_profile_name en apps y jobs; el entorno espera a sus storages ([#23](https://github.com/miguelortiz13/terraform-modules-iac/issues/23)) ([6da1286](https://github.com/miguelortiz13/terraform-modules-iac/commit/6da12867c982a66debf3757e98cfc2f3b1311780))
+
 ## [0.6.0](https://github.com/miguelortiz13/terraform-modules-iac/compare/v0.5.0...v0.6.0) (2026-12-14)
 
 
