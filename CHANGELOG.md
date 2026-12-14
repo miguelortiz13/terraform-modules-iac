@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/miguelortiz13/terraform-modules-iac/compare/v0.4.0...v0.5.0) (2026-12-14)
+
+
+### Features
+
+* **azure:** stacks web-api, worker y web-completa con tiers, y colas en storage-account ([#18](https://github.com/miguelortiz13/terraform-modules-iac/issues/18)) ([295f637](https://github.com/miguelortiz13/terraform-modules-iac/commit/295f6377a48ae5085724a93fb56b5e8128d4ca24))
+
 ## [0.4.0](https://github.com/miguelortiz13/terraform-modules-iac/compare/v0.3.0...v0.4.0) (2026-11-05)
 
 
