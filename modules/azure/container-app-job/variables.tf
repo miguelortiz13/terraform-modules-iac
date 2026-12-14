@@ -121,3 +121,9 @@ variable "volumes" {
   type        = map(string)
   default     = {}
 }
+
+variable "workload_profile_name" {
+  description = "Workload profile donde corre, en un entorno con workload profiles (p. ej. \"Consumption\"). `null` = entorno solo de consumo. Sin declararlo, en un entorno con perfiles cada plan quiere quitarlo."
+  type        = string
+  default     = null
+}

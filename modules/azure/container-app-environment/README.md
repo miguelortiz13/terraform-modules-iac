@@ -56,7 +56,7 @@ module "cae" {
 | Name | Description |
 | ---- | ----------- |
 | default\_domain | Dominio por defecto de las apps del entorno. |
-| id | ID del entorno. |
+| id | ID del entorno. Disponible cuando ya están registrados los storages: las apps y jobs que los montan no se crean antes. |
 | static\_ip\_address | IP de entrada del entorno. |
 | storage\_names | Nombres de los storages montables registrados en el entorno. |
 <!-- END_TF_DOCS -->
