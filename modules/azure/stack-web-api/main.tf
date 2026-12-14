@@ -11,7 +11,7 @@ locals {
   t = local.tiers[var.tier]
 
   extra_tags = merge(
-    { Stack = var.stack_type, Tier = var.tier },
+    { Stack = var.stack_type, Tier = var.tier, Service = var.name },
     var.request_id == null ? {} : { StackRequest = var.request_id },
     var.expires_on == null ? {} : { ExpiresOn = var.expires_on },
   )

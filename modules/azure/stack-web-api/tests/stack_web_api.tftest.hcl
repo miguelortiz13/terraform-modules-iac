@@ -33,7 +33,7 @@ run "tier_s_escala_a_cero_con_lo_minimo" {
     error_message = "Tier S: escala a cero y presupuesto de 10 USD."
   }
   assert {
-    condition     = module.naming.tags["Stack"] == "web-api" && module.naming.tags["StackRequest"] == "12" && module.naming.tags["Tier"] == "S"
+    condition     = module.naming.tags["Stack"] == "web-api" && module.naming.tags["StackRequest"] == "12" && module.naming.tags["Tier"] == "S" && module.naming.tags["Service"] == "pagos"
     error_message = "Las tags Stack, StackRequest y Tier permiten que la plataforma verifique el stack."
   }
 }

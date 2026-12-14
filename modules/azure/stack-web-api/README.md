@@ -1,6 +1,6 @@
 # azure/stack-web-api
 
-Stack completo para un servicio web (plan 14 de CloudOps Copilot): grupo de recursos, Log Analytics, entorno de Container Apps (o uno existente), identidad administrada, Key Vault, de 1 a n Container Apps y, opcionales, base Azure SQL serverless, storage con contenedores y colas y jobs programados. Cada stack crea su **presupuesto** con alertas y lleva las tags `Stack`, `Tier`, `StackRequest` y, si es efímero, `ExpiresOn`. La identidad del stack ya tiene acceso a la bóveda, la base y el storage: las apps no usan claves.
+Stack completo para un servicio web (plan 14 de CloudOps Copilot): grupo de recursos, Log Analytics, entorno de Container Apps (o uno existente), identidad administrada, Key Vault, de 1 a n Container Apps y, opcionales, base Azure SQL serverless, storage con contenedores y colas y jobs programados. Cada stack crea su **presupuesto** con alertas y lleva las tags `Stack`, `Tier`, `Service`, `StackRequest` y, si es efímero, `ExpiresOn`. La identidad del stack ya tiene acceso a la bóveda, la base y el storage: las apps no usan claves.
 
 ## Tiers
 
