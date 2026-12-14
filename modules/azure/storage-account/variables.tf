@@ -75,3 +75,9 @@ variable "tables" {
   type        = set(string)
   default     = []
 }
+
+variable "queues" {
+  description = "Colas de Storage a crear (mensajería simple y barata: se lee y escribe con Entra ID, rol Storage Queue Data Contributor)."
+  type        = set(string)
+  default     = []
+}

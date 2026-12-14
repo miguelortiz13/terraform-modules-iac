@@ -36,6 +36,7 @@ module "storage" {
 | ---- | ---- |
 | [azurerm_storage_account.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account) | resource |
 | [azurerm_storage_container.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_container) | resource |
+| [azurerm_storage_queue.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_queue) | resource |
 | [azurerm_storage_share.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_share) | resource |
 | [azurerm_storage_table.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_table) | resource |
 
@@ -51,6 +52,7 @@ module "storage" {
 | containers | Contenedores de blobs privados a crear. | `set(string)` | `[]` | no |
 | file\_shares | Recursos compartidos de Azure Files: nombre => cuota en GB. | `map(number)` | `{}` | no |
 | public\_network\_access\_enabled | Acceso por red pública. Sin private endpoints (costo extra), debe quedar en true y protegerse con Entra ID y RBAC. | `bool` | `true` | no |
+| queues | Colas de Storage a crear (mensajería simple y barata: se lee y escribe con Entra ID, rol Storage Queue Data Contributor). | `set(string)` | `[]` | no |
 | replication\_type | Replicación. LRS es la opción de menor costo. | `string` | `"LRS"` | no |
 | shared\_access\_key\_enabled | Permite autenticación con claves de cuenta. Desactívalo si todos los clientes usan Entra ID. Azure Files montado en Container Apps las necesita. | `bool` | `false` | no |
 | tables | Tablas a crear. | `set(string)` | `[]` | no |
@@ -66,4 +68,5 @@ module "storage" {
 | name | Nombre de la cuenta. |
 | primary\_access\_key | Clave primaria (solo si `shared_access_key_enabled = true`). |
 | primary\_blob\_endpoint | Endpoint de blobs. |
+| queue\_endpoint | Extremo de colas. |
 <!-- END_TF_DOCS -->

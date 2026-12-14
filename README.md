@@ -16,7 +16,7 @@ Azure, AWS y GitHub, y admite sumar otros (Cloudflare...) con las mismas reglas.
 | [`resource-group`](modules/azure/resource-group) | Grupo de recursos con bloqueo opcional. |
 | [`user-assigned-identity`](modules/azure/user-assigned-identity) | Identidad administrada con roles y OIDC para GitHub Actions. |
 | [`key-vault`](modules/azure/key-vault) | Key Vault con RBAC y protección de purga. |
-| [`storage-account`](modules/azure/storage-account) | Storage con valores seguros por defecto. |
+| [`storage-account`](modules/azure/storage-account) | Storage con valores seguros por defecto, contenedores, shares, tablas y colas. |
 | [`log-analytics`](modules/azure/log-analytics) | Logs con tope diario dentro del cupo gratis. |
 | [`budget`](modules/azure/budget) | Presupuesto con alertas reales y pronosticadas. |
 
@@ -30,6 +30,16 @@ Azure, AWS y GitHub, y admite sumar otros (Cloudflare...) con las mismas reglas.
 | [`static-web-app`](modules/azure/static-web-app) | Frontends SPA | USD 0 (Free) |
 | [`function-app-flex`](modules/azure/function-app-flex) | Azure Functions en Flex Consumption | USD 0 en cargas pequeñas |
 | [`mssql-serverless-free`](modules/azure/mssql-serverless-free) | Azure SQL con la oferta gratuita | USD 0 |
+
+### Azure: stacks
+
+Un servicio completo en una sola llamada, con tiers S/M/L, identidad ya conectada a bóveda, base y storage, y su presupuesto. Los usa el portal de solicitudes de CloudOps Copilot.
+
+| Módulo | Para qué | Costo típico |
+|---|---|---|
+| [`stack-web-api`](modules/azure/stack-web-api) | API en Container Apps con bóveda, logs y presupuesto; base, storage y jobs opcionales | USD 0 en tier S |
+| [`stack-worker`](modules/azure/stack-worker) | Jobs programados con storage y cola | USD 0 en tier S |
+| [`stack-web-completa`](modules/azure/stack-web-completa) | Static Web App con el `stack-web-api` detrás | USD 0 en tier S |
 
 ### Azure: plataforma y gobierno
 

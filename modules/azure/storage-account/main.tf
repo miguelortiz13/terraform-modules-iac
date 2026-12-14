@@ -63,3 +63,10 @@ resource "azurerm_storage_table" "this" {
   name               = each.value
   storage_account_id = azurerm_storage_account.this.id
 }
+
+resource "azurerm_storage_queue" "this" {
+  for_each = var.queues
+
+  name               = each.value
+  storage_account_id = azurerm_storage_account.this.id
+}

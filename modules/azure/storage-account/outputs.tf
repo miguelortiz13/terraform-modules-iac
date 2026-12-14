@@ -28,3 +28,8 @@ output "file_share_names" {
   description = "Nombres de los recursos compartidos de Azure Files."
   value       = [for s in azurerm_storage_share.this : s.name]
 }
+
+output "queue_endpoint" {
+  description = "Extremo de colas."
+  value       = azurerm_storage_account.this.primary_queue_endpoint
+}
