@@ -29,3 +29,33 @@ run "con_azure_files" {
     error_message = "Debe registrar el recurso compartido en el entorno."
   }
 }
+
+run "interno_con_perfil_de_consumo" {
+  command = plan
+
+  variables {
+    infrastructure_subnet_id       = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/vnet/subnets/cae"
+    internal_load_balancer_enabled = true
+    workload_profiles              = [{ name = "Consumption", workload_profile_type = "Consumption" }]
+  }
+
+  assert {
+    condition     = azurerm_container_app_environment.this.internal_load_balancer_enabled == true
+    error_message = "Debe quedar interno."
+  }
+
+  assert {
+    condition     = length(azurerm_container_app_environment.this.workload_profile) == 1
+    error_message = "Debe llevar el perfil de consumo."
+  }
+}
+
+run "interno_sin_subred_falla" {
+  command = plan
+
+  variables {
+    internal_load_balancer_enabled = true
+  }
+
+  expect_failures = [azurerm_container_app_environment.this]
+}

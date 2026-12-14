@@ -60,6 +60,7 @@ module "sql" {
 | firewall\_rules | Reglas adicionales: nombre => { start\_ip, end\_ip }. | ```map(object({ start_ip = string end_ip = string }))``` | `{}` | no |
 | free\_limit\_exhaustion\_behavior | Qué hacer al agotar el cupo gratis del mes: `AutoPause` (USD 0, la base se pausa hasta el mes siguiente) o `BillOverUsage` (sigue y factura el excedente). | `string` | `"AutoPause"` | no |
 | max\_vcores | vCores máximos del serverless (1-4 dentro de la oferta gratuita). | `number` | `1` | no |
+| public\_network\_access\_enabled | Acceso público al servidor. `false` = solo por endpoint privado (créalo aparte); las reglas de firewall se ignoran. | `bool` | `true` | no |
 
 ### Outputs
 

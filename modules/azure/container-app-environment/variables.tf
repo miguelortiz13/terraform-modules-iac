@@ -30,6 +30,27 @@ variable "infrastructure_subnet_id" {
   default     = null
 }
 
+variable "internal_load_balancer_enabled" {
+  description = "Entorno interno: sin IP pública, solo alcanzable desde la VNet o por Private Link (p. ej. Front Door Premium). Exige `infrastructure_subnet_id`."
+  type        = bool
+  default     = false
+}
+
+variable "workload_profiles" {
+  description = <<-EOT
+    Workload profiles del entorno. Vacío = entorno solo de consumo (sin costo fijo). Private Link desde Front Door exige
+    workload profiles: `[{ name = "Consumption", workload_profile_type = "Consumption" }]` sigue sin cargo fijo.
+    Cambiarlo en un entorno existente lo recrea.
+  EOT
+  type = list(object({
+    name                  = string
+    workload_profile_type = string
+    minimum_count         = optional(number)
+    maximum_count         = optional(number)
+  }))
+  default = []
+}
+
 variable "storages" {
   description = "Recursos compartidos de Azure Files montables por las apps. La clave es el nombre del storage dentro del entorno."
   type = map(object({

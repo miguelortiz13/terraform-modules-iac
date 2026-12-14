@@ -30,3 +30,22 @@ run "solo_entra_y_gratis" {
     error_message = "La base debe usar la oferta gratuita con AutoPause por defecto."
   }
 }
+
+run "solo_por_endpoint_privado" {
+  command = apply
+
+  variables {
+    public_network_access_enabled = false
+    firewall_rules                = { oficina = { start_ip = "203.0.113.10", end_ip = "203.0.113.10" } }
+  }
+
+  assert {
+    condition     = !azurerm_mssql_server.this.public_network_access_enabled
+    error_message = "Sin acceso público."
+  }
+
+  assert {
+    condition     = length(azurerm_mssql_firewall_rule.azure_services) == 0 && length(azurerm_mssql_firewall_rule.this) == 0
+    error_message = "Sin acceso público no debe crear reglas de firewall."
+  }
+}

@@ -62,3 +62,9 @@ variable "max_vcores" {
   type        = number
   default     = 1
 }
+
+variable "public_network_access_enabled" {
+  description = "Acceso público al servidor. `false` = solo por endpoint privado (créalo aparte); las reglas de firewall se ignoran."
+  type        = bool
+  default     = true
+}
