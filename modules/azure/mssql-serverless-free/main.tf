@@ -15,7 +15,7 @@ resource "azurerm_mssql_server" "this" {
   location                      = var.location
   version                       = "12.0"
   minimum_tls_version           = "1.2"
-  public_network_access_enabled = true
+  public_network_access_enabled = var.public_network_access_enabled
   tags                          = var.tags
 
   azuread_administrator {
@@ -27,7 +27,7 @@ resource "azurerm_mssql_server" "this" {
 
 resource "azurerm_mssql_firewall_rule" "azure_services" {
   #checkov:skip=CKV2_AZURE_34:0.0.0.0 solo admite tráfico originado en Azure y se puede desactivar con allow_azure_services; el acceso exige token de Entra ID.
-  count = var.allow_azure_services ? 1 : 0
+  count = var.allow_azure_services && var.public_network_access_enabled ? 1 : 0
 
   name             = "AllowAzureServices"
   server_id        = azurerm_mssql_server.this.id
@@ -36,7 +36,8 @@ resource "azurerm_mssql_firewall_rule" "azure_services" {
 }
 
 resource "azurerm_mssql_firewall_rule" "this" {
-  for_each = var.firewall_rules
+  # Sin acceso público el firewall no aplica (y Azure rechaza las reglas): se entra por endpoint privado.
+  for_each = var.public_network_access_enabled ? var.firewall_rules : {}
 
   name             = each.key
   server_id        = azurerm_mssql_server.this.id

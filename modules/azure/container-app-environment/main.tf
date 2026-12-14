@@ -13,6 +13,26 @@ resource "azurerm_container_app_environment" "this" {
   logs_destination           = var.log_analytics_workspace_id == null ? null : "log-analytics"
   infrastructure_subnet_id   = var.infrastructure_subnet_id
   tags                       = var.tags
+
+  internal_load_balancer_enabled = var.internal_load_balancer_enabled ? true : null
+
+  lifecycle {
+    precondition {
+      condition     = !var.internal_load_balancer_enabled || var.infrastructure_subnet_id != null
+      error_message = "Un entorno interno necesita infrastructure_subnet_id."
+    }
+  }
+
+  # Solo el perfil Consumption no tiene cargo fijo; los dedicados cobran por hora aunque no haya apps.
+  dynamic "workload_profile" {
+    for_each = var.workload_profiles
+    content {
+      name                  = workload_profile.value.name
+      workload_profile_type = workload_profile.value.workload_profile_type
+      minimum_count         = workload_profile.value.minimum_count
+      maximum_count         = workload_profile.value.maximum_count
+    }
+  }
 }
 
 resource "azurerm_container_app_environment_storage" "this" {
