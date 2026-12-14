@@ -25,6 +25,7 @@ module "stack_cierre" {
 | Name | Version |
 | ---- | ------- |
 | terraform | >= 1.9.0 |
+| azurerm | >= 5.0, < 6.0 |
 
 ### Modules
 
