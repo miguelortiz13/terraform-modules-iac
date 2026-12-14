@@ -29,3 +29,16 @@ run "nombre_invalido" {
 
   expect_failures = [var.name]
 }
+
+run "colas" {
+  command = plan
+
+  variables {
+    queues = ["pedidos", "correos"]
+  }
+
+  assert {
+    condition     = length(azurerm_storage_queue.this) == 2
+    error_message = "Debe crear una cola por nombre."
+  }
+}
