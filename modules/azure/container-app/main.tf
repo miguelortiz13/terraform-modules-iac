@@ -18,6 +18,7 @@ resource "azurerm_container_app" "this" {
   container_app_environment_id = var.container_app_environment_id
   revision_mode                = "Single"
   max_inactive_revisions       = var.max_inactive_revisions
+  workload_profile_name        = var.workload_profile_name
   tags                         = var.tags
 
   dynamic "identity" {

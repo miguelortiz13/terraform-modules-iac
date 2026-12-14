@@ -74,6 +74,7 @@ module "api" {
 | secret\_env | Variables de entorno que leen un secreto: nombre de variable => nombre del secreto (clave de `secrets` o `key_vault_secrets`). | `map(string)` | `{}` | no |
 | secrets | Secretos con valor directo: nombre (minúsculas y guiones) => valor. | `map(string)` | `{}` | no |
 | volumes | Volúmenes de Azure Files: nombre del storage del entorno => ruta de montaje. | `map(string)` | `{}` | no |
+| workload\_profile\_name | Workload profile donde corre, en un entorno con workload profiles (p. ej. "Consumption"). `null` = entorno solo de consumo. Sin declararlo, en un entorno con perfiles cada plan quiere quitarlo. | `string` | `null` | no |
 
 ### Outputs
 

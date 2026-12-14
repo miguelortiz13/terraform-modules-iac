@@ -61,6 +61,7 @@ module "collector" {
 | secret\_env | Variable de entorno => nombre del secreto. | `map(string)` | `{}` | no |
 | secrets | Secretos con valor directo. | `map(string)` | `{}` | no |
 | volumes | Volúmenes de Azure Files: nombre del storage del entorno => ruta de montaje. | `map(string)` | `{}` | no |
+| workload\_profile\_name | Workload profile donde corre, en un entorno con workload profiles (p. ej. "Consumption"). `null` = entorno solo de consumo. Sin declararlo, en un entorno con perfiles cada plan quiere quitarlo. | `string` | `null` | no |
 
 ### Outputs
 

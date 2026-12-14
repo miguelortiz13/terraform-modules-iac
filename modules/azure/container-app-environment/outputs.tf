@@ -1,6 +1,7 @@
 output "id" {
-  description = "ID del entorno."
+  description = "ID del entorno. Disponible cuando ya están registrados los storages: las apps y jobs que los montan no se crean antes."
   value       = azurerm_container_app_environment.this.id
+  depends_on  = [azurerm_container_app_environment_storage.this]
 }
 
 output "default_domain" {
